@@ -722,6 +722,82 @@ property with the HTML tag is the route that works.
 `docs/seo-specialist-prompt.md` holds the prompt this work came from, so the
 next pass can start where this one finished.
 
+### The footer stands in a meadow
+
+The footer was a cream block of links under a thin rule: correct, and the
+dullest thing on the site. It now carries the chapter's seal and name over a
+photograph of a voxel cloud above a hill at sunrise, with the links set in the
+clear sky at the top so the picture below them stays whole. The reference was
+nubo's footer, which does the same thing with the same kind of scene.
+
+Two crops of the photograph swap on a media query — a tall one for phones, a
+wide one from tablets up — rather than one file scaled to both, which would
+show a sliver of sky on a phone or send a laptop-sized frame down a phone's
+connection.
+
+The picture is laid at full width along the bottom edge rather than covering
+the frame, and the sky above it is continued by a gradient mixed from that
+picture's own top row of pixels. Covering was the first attempt: it crops the
+sides, which scales the cloud up, and between 820px and 1024px the cloud rose
+into the links, where white on white cannot be read. Laying the picture along
+the bottom keeps the cloud and the hill at their own size however tall the
+frame has to be, and the text always has clear sky.
+
+On a phone the links are one wrapped row instead of three columns. The columns
+ran 196px tall and landed on the cloud.
+
+The seal sits on a white disc with a thin rim. It is brushed silver and navy,
+and on blue sky the bare emblem sank into the background.
+
+In dark mode the whole scene swaps to the same meadow at night, stars and all.
+The day and night rules live in `globals.css` as `.meadow-tall` and
+`.meadow-wide` with a `[data-theme="dark"]` override; the component passes the
+four image URLs as custom properties, because only it can prefix them with the
+deployment's base path. The navy wash across the top drops from 70% to 30% at
+night — the night sky is already darker than the closing band above it, and
+the full wash only muddied the stars.
+
+## Before vs after
+
+**The footer on a laptop**, at 1440 × 900.
+
+| Before | After |
+| --- | --- |
+| ![Footer before on a laptop: a cream block under a thin rule, with the navy emblem, the tagline, three columns of links and a copyright line](docs/before-after/footer-laptop-before.jpg) | ![Footer after on a laptop: the seal on a white disc, the name, tagline and three link columns set in the sky above a voxel cloud over a sunlit hill](docs/before-after/footer-laptop-after.jpg) |
+
+- **Ground:** a flat cream panel became a photograph that runs the full width
+  and height of the band, 547px tall before, 811px now.
+- **Seal:** the small navy line emblem became the metal seal on a white disc.
+- **Text:** navy and slate blue on cream became white with a soft navy shadow,
+  which is what carries it over a photograph.
+- **Rules:** the hairline above the footer and the one above the copyright are
+  both gone. The band's own edge separates it now.
+
+**The footer on a phone**, at 390 × 844.
+
+| Before | After |
+| --- | --- |
+| ![Footer before on a phone: the links stacked as two columns with Contact below them, over a cream background](docs/before-after/footer-phone-before.jpg) | ![Footer after on a phone: the seal, name and tagline over a tall sky, the links as two wrapped rows, and the cloud and hill clear below them](docs/before-after/footer-phone-after.jpg) |
+
+- **Links:** three columns, 196px tall and stacked two-then-one, became one
+  wrapped row of eight. The columns would have landed on the cloud.
+- **Crop:** the phone gets its own tall crop of the photograph, so the sky,
+  the cloud and the hill all show rather than a slice of one of them.
+- **Copyright:** the full legal name ran three lines on a phone, so it reads
+  "CSI Student Chapter, SRMIST Vadapalani" there and keeps the long form on
+  laptops.
+
+**The footer in dark mode**, at 1440 × 900.
+
+| Before | After |
+| --- | --- |
+| ![Footer before in dark mode: the same block of links on a dark navy panel](docs/before-after/footer-dark-before.jpg) | ![Footer after in dark mode: the same meadow at night, stars in a near-black sky, the cloud lit from above and the grass in deep green](docs/before-after/footer-dark-after.jpg) |
+
+- **Night:** dark mode used to darken the panel and nothing else. It now swaps
+  to the same scene photographed at night.
+- **Wash:** the navy gradient at the top of the band drops from 70% to 30%, so
+  the stars survive.
+
 ## Design decisions
 
 I went for an editorial layout — large headings, a lot of whitespace, few
