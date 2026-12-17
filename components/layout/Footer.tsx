@@ -44,43 +44,30 @@ const columns: { title: string; links: FooterLink[] }[] = [
  */
 export function Footer() {
   return (
-    <footer className="theme-fixed relative isolate overflow-hidden text-white">
-      {/* The photograph, as a background rather than an <img>, so the two
-          crops swap on a media query with no second request.
-
-          It is laid at full width along the bottom edge rather than covering
-          the frame, and the sky above it is continued by a gradient mixed from
-          the photograph's own top row of pixels. Covering would crop the sides
-          and lift the cloud into the text at the in-between widths; this way
-          the cloud and the hill keep their size and the text always has clear
-          sky, however tall the frame has to be. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-20 md:hidden"
-        style={{
-          backgroundImage: `url(${asset("/images/brand/meadow-tall.webp")}), linear-gradient(90deg,#15548f,#11528f 55%,#0a4d8b)`,
-          backgroundSize: "100% auto, 100% 100%",
-          backgroundPosition: "bottom center, top",
-          backgroundRepeat: "no-repeat, no-repeat",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-20 hidden md:block"
-        style={{
-          backgroundImage: `url(${asset("/images/brand/meadow-wide.webp")}), linear-gradient(90deg,#4c78ad,#2b67a5 50%,#14548c)`,
-          backgroundSize: "100% auto, 100% 100%",
-          backgroundPosition: "bottom center, top",
-          backgroundRepeat: "no-repeat, no-repeat",
-        }}
-      />
+    <footer
+      className="theme-fixed relative isolate overflow-hidden text-white"
+      style={
+        {
+          "--meadow-tall": `url(${asset("/images/brand/meadow-tall.webp")})`,
+          "--meadow-wide": `url(${asset("/images/brand/meadow-wide.webp")})`,
+          "--meadow-tall-night": `url(${asset("/images/brand/meadow-tall-night.webp")})`,
+          "--meadow-wide-night": `url(${asset("/images/brand/meadow-wide-night.webp")})`,
+        } as React.CSSProperties
+      }
+    >
+      {/* The photograph, as a background rather than an <img>, so the crops
+          swap on a media query with no second request, and the night sky
+          swaps with the theme. The rules live in globals.css; this element
+          only chooses the crop. */}
+      <div aria-hidden className="meadow meadow-tall absolute inset-0 -z-20 md:hidden" />
+      <div aria-hidden className="meadow meadow-wide absolute inset-0 -z-20 hidden md:block" />
 
       {/* The navy band above ends on a hard line against the sky. A short
           wash of that same navy at the very top turns the seam into a
           gradient, and it darkens the sky just enough to hold white text. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-56 bg-gradient-to-b from-navy/70 via-navy/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-56 bg-gradient-to-b from-navy/70 via-navy/25 to-transparent dark:from-navy/30 dark:via-navy/10"
       />
 
       <div className="container-editorial relative min-h-[194.6vw] pt-12 pb-12 md:min-h-[clamp(42rem,56.3vw,52rem)] md:pt-20">

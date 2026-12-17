@@ -951,6 +951,39 @@ html[data-arrived] :is(
   --foreground: var(--color-navy);
 }
 
+/* The footer's meadow, in two crops and two times of day.
+
+   The photograph is laid at full width along the bottom edge rather than
+   covering the frame, and the sky above it is continued by a gradient mixed
+   from that photograph's own top row of pixels. Covering would crop the sides
+   and lift the cloud into the text at the in-between widths.
+
+   The four URLs arrive as custom properties from the component, because only
+   it can prefix them with the deployment's base path. */
+.meadow {
+  background-size: 100% auto, 100% 100%;
+  background-position:
+    bottom center,
+    top;
+  background-repeat: no-repeat, no-repeat;
+}
+.meadow-tall {
+  background-image: var(--meadow-tall),
+    linear-gradient(90deg, #15548f, #11528f 55%, #0a4d8b);
+}
+.meadow-wide {
+  background-image: var(--meadow-wide),
+    linear-gradient(90deg, #4c78ad, #2b67a5 50%, #14548c);
+}
+[data-theme="dark"] .meadow-tall {
+  background-image: var(--meadow-tall-night),
+    linear-gradient(90deg, #030e2a, #010a25 55%, #000b27);
+}
+[data-theme="dark"] .meadow-wide {
+  background-image: var(--meadow-wide-night),
+    linear-gradient(90deg, #192e57, #020d2b 45%, #000a29);
+}
+
 /* Parts designed to be navy in both themes (the closing band, the hero's
    buttons over the sky) keep the light palette inside them. */
 .theme-fixed {
