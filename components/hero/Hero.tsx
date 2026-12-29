@@ -6,6 +6,7 @@ import { SkyBackdrop } from "./SkyBackdrop";
 import { CSIMark } from "./CSIMark";
 import { AnchorLink } from "@/components/ui/AnchorLink";
 import { site } from "@/data/site";
+import { allEvents } from "@/data/events";
 
 const headline: { text: string; style?: "inter" | "script" }[] = [
   { text: "Where" },
@@ -63,12 +64,16 @@ export function Hero() {
             <LinkedinIcon size={16} strokeWidth={1.7} />
             {site.join.label}
           </Button>
+          {/* The second action is an outline, not a second filled button:
+              two filled pills of the same size read as two main actions and
+              neither wins. The count comes from the sessions themselves, so
+              the label cannot go stale. */}
           <Button
             href="/events"
-            variant="glass"
+            variant="quiet"
             className="intro-rise [--d:1.05s]"
           >
-            Explore events
+            See all {allEvents.length} sessions
             <ArrowRight
               size={16}
               strokeWidth={1.7}

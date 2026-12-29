@@ -1,5 +1,4 @@
 import { Img as Image } from "@/components/ui/Img";
-import { Reveal } from "@/components/ui/Reveal";
 
 type GalleryImage = { src: string; caption?: string };
 
@@ -23,7 +22,7 @@ export function EventGallery({
 
       <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:mt-12 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
         {images.map(({ src, caption }, i) => (
-          <Reveal as="li" key={src} index={i % 3}>
+          <li key={src}>
             <figure>
               <div className="metal-frame group relative aspect-[4/3] overflow-hidden rounded-card bg-sky-100 shadow-card">
                 <Image
@@ -44,7 +43,7 @@ export function EventGallery({
                 </figcaption>
               ) : null}
             </figure>
-          </Reveal>
+          </li>
         ))}
       </ul>
     </section>

@@ -20,9 +20,20 @@ export default function EventsPage() {
         lead="Browse every session the chapter has run. Open one to see the poster, the photos and the report."
       />
 
-      <div className="container-editorial pt-section pb-band">
-        <EventsExplorer events={allEvents} />
-      </div>
+      <section
+        aria-labelledby="archive-heading"
+        className="container-editorial pt-section pb-band"
+      >
+        <h2
+          id="archive-heading"
+          className="display-heading text-headline scroll-mt-28 font-semibold text-navy"
+        >
+          Every session so far.
+        </h2>
+        <div className="mt-8 sm:mt-10">
+          <EventsExplorer events={allEvents} />
+        </div>
+      </section>
 
       <ClosingCTA />
     </>

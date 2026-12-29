@@ -104,14 +104,14 @@ export function Footer() {
 
           <nav
             aria-label="Footer"
-            className="-mt-2 flex flex-wrap gap-x-4 gap-y-2.5 md:hidden"
+            className="-mt-3 flex flex-wrap gap-x-4 md:hidden"
           >
             {columns
               .flatMap((column) => column.links)
               .map((link) => {
                 const external = link.href.startsWith("http");
                 const cls =
-                  "link-underline text-[0.875rem] text-white/85 [text-shadow:0_1px_10px_rgba(18,38,92,0.5)]";
+                  "link-underline inline-flex min-h-11 items-center text-[0.875rem] text-white/85 [text-shadow:0_1px_10px_rgba(18,38,92,0.5)]";
                 return external ? (
                   <a
                     key={link.label}
@@ -136,11 +136,11 @@ export function Footer() {
                 <p className="text-[0.875rem] font-semibold tracking-[-0.01em] text-white [text-shadow:0_1px_10px_rgba(18,38,92,0.5)]">
                   {column.title}
                 </p>
-                <ul className="mt-4 flex flex-col gap-3">
+                <ul className="mt-2 flex flex-col">
                   {column.links.map((link) => {
                     const external = link.href.startsWith("http");
                     const cls =
-                      "link-underline text-[0.875rem] text-white/85 transition-colors hover:text-white [text-shadow:0_1px_10px_rgba(18,38,92,0.5)] md:text-[0.9375rem]";
+                      "link-underline inline-flex min-h-11 items-center text-[0.875rem] text-white/85 transition-colors hover:text-white [text-shadow:0_1px_10px_rgba(18,38,92,0.5)] md:text-[0.9375rem]";
                     return (
                       <li key={link.label}>
                         {external ? (

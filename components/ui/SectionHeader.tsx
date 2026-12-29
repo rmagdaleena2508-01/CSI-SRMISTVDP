@@ -31,13 +31,19 @@ export function SectionHeader({
         <div>
           {titleAside ? (
             <div className="flex items-center justify-center gap-3 sm:justify-start">
-              <h2 id={id} className={`${headingClassName} text-balance`}>
+              <h2
+                id={id}
+                className={`${headingClassName} scroll-mt-28 text-balance`}
+              >
                 {children}
               </h2>
               {titleAside}
             </div>
           ) : (
-            <h2 id={id} className={`${headingClassName} text-balance`}>
+            <h2
+              id={id}
+              className={`${headingClassName} scroll-mt-28 text-balance`}
+            >
               {children}
             </h2>
           )}
@@ -50,7 +56,7 @@ export function SectionHeader({
         {link ? (
           <Link
             href={link.href}
-            className="link-underline text-[0.9375rem] text-navy/70 hover:text-navy"
+            className="link-underline inline-flex min-h-11 items-center text-[0.9375rem] text-navy/70 hover:text-navy"
           >
             {link.label}
           </Link>

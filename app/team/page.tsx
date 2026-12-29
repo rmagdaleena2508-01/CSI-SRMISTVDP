@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { TeamCard } from "@/components/team/TeamCard";
-import { Reveal } from "@/components/ui/Reveal";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { team } from "@/data/team";
 
@@ -22,19 +21,20 @@ export default function TeamPage() {
       />
 
       <section
-        aria-label="Student leadership"
+        aria-labelledby="leadership-heading"
         className="container-editorial pt-section pb-band"
       >
-        <ul className="grid grid-cols-1 gap-x-8 gap-y-12 border-t border-navy/12 pt-10 sm:grid-cols-2 sm:gap-y-14 sm:pt-14 lg:grid-cols-3 xl:grid-cols-4">
+        <h2
+          id="leadership-heading"
+          className="display-heading text-headline scroll-mt-28 font-semibold text-navy"
+        >
+          Who runs the chapter.
+        </h2>
+        <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 border-t border-navy/12 pt-10 sm:mt-10 sm:grid-cols-2 sm:gap-y-14 sm:pt-14 lg:grid-cols-3 xl:grid-cols-4">
           {team.map((member, i) => (
-            <Reveal
-              as="li"
-              key={`${member.role}-${i}`}
-              index={i % 4}
-              className="h-full"
-            >
+            <li key={`${member.role}-${i}`} className="h-full">
               <TeamCard member={member} />
-            </Reveal>
+            </li>
           ))}
         </ul>
       </section>
