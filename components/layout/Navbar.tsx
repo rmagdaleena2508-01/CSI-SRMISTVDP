@@ -188,15 +188,6 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-50"
       style={{ viewTransitionName: "site-header" }}
     >
-      {/* The bar floats, and the glass pills have gaps between them, so a
-          heading scrolling under it used to show through in pieces. This wash
-          of the page's own background fades out below the bar: the content
-          passes behind something rather than through nothing. It sits under
-          the pills and ignores the pointer. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-ivory via-ivory/75 to-transparent"
-      />
       <div className="intro-drop container-editorial flex items-center justify-between gap-4 py-4 sm:py-5">
         {/* Wordmark. The seal is its own control, so it sits beside the home
             link rather than inside it — a button nested in an anchor is invalid
